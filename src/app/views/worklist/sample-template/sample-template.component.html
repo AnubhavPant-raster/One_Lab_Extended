@@ -1,0 +1,372 @@
+<form class="pathology-document" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="document-toolbar no-print">
+    <strong>WLE Buccal Mucosa — Pathology Report</strong>
+    <div>
+      <button type="button" class="secondary-btn" (click)="reset()">
+        Reset
+      </button>
+      <button type="submit" class="primary-btn">Save Report</button>
+      <button mat-raised-button mat-dialog-close>Cancel</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1: Preserve the original report's order and numbering -->
+  <article class="paper">
+    <div class="top-line">
+      <label
+        >Biopsy No.:
+        <input
+          class="line-input short"
+          formControlName="biopsyNo"
+          placeholder="B/       /2018"
+      /></label>
+      <label
+        >Frozen Section No.:
+        <input
+          class="line-input short"
+          formControlName="frozenSectionNo"
+          placeholder="FS/       /2018"
+      /></label>
+    </div>
+    <div class="top-line">
+      <label
+        >Grossed by:
+        <input class="line-input medium" formControlName="grossedBy"
+      /></label>
+      <label
+        >Date:
+        <input
+          class="line-input short"
+          type="date"
+          formControlName="grossedDate"
+      /></label>
+    </div>
+    <div class="top-line">
+      <label
+        >FS Reported by:
+        <input class="line-input medium" formControlName="fsReportedBy"
+      /></label>
+      <label
+        >Final Report by:
+        <input class="line-input medium" formControlName="finalReportBy"
+      /></label>
+    </div>
+
+    <p class="doc-heading">
+      SPECIMEN SUBMITTED:
+      <select class="inline-select" formControlName="specimenSide">
+        <option *ngFor="let s of sides" [value]="s">{{ s }}</option>
+      </select>
+      WIDE LOCAL EXCISION (WLE) BUCCAL MUCOSA
+    </p>
+    <p class="doc-line">
+      NUMBER OF CONTAINERS:
+      <input class="line-input short" formControlName="numberOfContainers" />
+    </p>
+
+    <p class="doc-heading">TISSUE INCLUDED:</p>
+    <p class="numbered-line">
+      1.
+      <label class="inline-check"
+        ><input type="checkbox" formControlName="tissueWle" />
+        <select class="inline-select" formControlName="specimenSide">
+          <option *ngFor="let s of sides" [value]="s">{{ s }}</option>
+        </select>
+        WLE BUCCAL MUCOSA</label
+      >
+    </p>
+    <p class="numbered-line">
+      2.
+      <label class="inline-check"
+        ><input type="checkbox" formControlName="tissueLymphNode1" />
+        MND/SND/CERVICAL LYMPHNODES</label
+      >
+      <input
+        class="line-input medium"
+        formControlName="tissueLymphNode1Details"
+      />
+    </p>
+    <p class="numbered-line">
+      3.
+      <label class="inline-check"
+        ><input type="checkbox" formControlName="tissueLymphNode2" />
+        MND/SND/CERVICAL LYMPHNODES</label
+      >
+      <input
+        class="line-input medium"
+        formControlName="tissueLymphNode2Details"
+      />
+    </p>
+
+    <h2 class="doc-section">GROSS EXAMINATION:</h2>
+    <p class="doc-subheading">1. RIGHT / LEFT WLE BUCCAL MUCOSA</p>
+    <p class="doc-line">
+      SPECIMEN ORIENTATION SUTURES:
+      <select class="inline-select" formControlName="orientationSutures">
+        <option *ngFor="let v of sutures" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      RECEIVED TOTAL SPECIMEN OF WLE RIGHT/LEFT BUCCAL MUCOSA MEASURING
+      <input class="line-input medium" formControlName="totalWleSpecimen" /> cm.
+    </p>
+    <p class="doc-line">
+      PART OF BUCCAL MUCOSA MEASURES:
+      <input class="line-input medium" formControlName="partBuccalMucosa" />
+    </p>
+    <p class="doc-line">
+      TUMOR LATERALITY:
+      <select class="inline-select" formControlName="tumorLaterality">
+        <option *ngFor="let s of sides" [value]="s">{{ s }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      TUMOR SITE:
+      <input class="line-input long" formControlName="grossTumorSite" />
+    </p>
+    <p class="doc-line">
+      TUMOR FOCALITY:
+      <select class="inline-select" formControlName="tumorFocality">
+        <option *ngFor="let v of focalities" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      TUMOR CONFIGURATION:
+      <select class="inline-select" formControlName="tumorConfiguration">
+        <option *ngFor="let v of configurations" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      TUMOR SIZE:
+      <input class="line-input short" formControlName="grossTumorSize" /> cm
+    </p>
+    <p class="doc-line">DISTANCE OF TUMOR FROM MUCOSAL MARGINS:</p>
+    <div class="margin-line">
+      <label
+        >ANTERIOR:
+        <input class="line-input tiny" formControlName="grossAnterior"
+      /></label>
+      <label
+        >POSTERIOR:
+        <input class="line-input tiny" formControlName="grossPosterior"
+      /></label>
+      <label
+        >SUPERIOR:
+        <input class="line-input tiny" formControlName="grossSuperior"
+      /></label>
+      <label
+        >INFERIOR:
+        <input class="line-input tiny" formControlName="grossInferior"
+      /></label>
+    </div>
+
+    <p class="doc-subheading">2. MND/SND/CERVICAL LYMPHNODES</p>
+    <p class="doc-line">
+      TOTAL SPECIMEN MEASURES
+      <input
+        class="line-input short"
+        formControlName="totalLymphNodeSpecimen"
+      />. SALIVARY GLAND MEASURES
+      <input class="line-input short" formControlName="salivaryGlandMeasure" />.
+    </p>
+    <p class="doc-line">
+      CUT SURFACE UNREMARKABLE. PART OF MUSCLE MEASURES
+      <input class="line-input short" formControlName="muscleMeasure" />. CUT
+      SURFACE UNREMARKABLE.
+    </p>
+    <p class="doc-line">
+      PART OF VEIN MEASURES
+      <input class="line-input short" formControlName="veinMeasure" />.
+    </p>
+    <p class="doc-line">
+      MUSCLE: <input class="line-input short" formControlName="muscle" />; VEIN:
+      <input class="line-input short" formControlName="vein" />; SALIVARY GLAND:
+      <input class="line-input short" formControlName="salivaryGland" />;
+      LYMPHNODES:
+      <input class="line-input short" formControlName="lymphNodes" />.
+    </p>
+    <p class="doc-line">SECTIONS:</p>
+    <p class="doc-line indent">
+      TUMOR: <input class="line-input long" formControlName="sectionsTumor" />
+    </p>
+    <p class="doc-line indent">MUCOSAL MARGINS:</p>
+    <div class="margin-line">
+      <label
+        >ANTERIOR:
+        <input class="line-input tiny" formControlName="sectionAnterior"
+      /></label>
+      <label
+        >POSTERIOR:
+        <input class="line-input tiny" formControlName="sectionPosterior"
+      /></label>
+      <label
+        >SUPERIOR:
+        <input class="line-input tiny" formControlName="sectionSuperior"
+      /></label>
+      <label
+        >INFERIOR:
+        <input class="line-input tiny" formControlName="sectionInferior"
+      /></label>
+    </div>
+  </article>
+
+
+  <article class="paper">
+    <h2 class="doc-section first-section">MICROSCOPIC EXAMINATION:</h2>
+    <p class="doc-subheading">1.) Frozen Section</p>
+    <p class="doc-line">
+      FS Reported by:
+      <input
+        class="line-input medium"
+        formControlName="fsMicroscopyReportedBy"
+      />
+    </p>
+    <p class="doc-line">
+      FS Report:
+      <textarea
+        class="inline-textarea"
+        rows="2"
+        formControlName="fsReport"
+      ></textarea>
+    </p>
+
+    <p class="doc-subheading">2.) RIGHT / LEFT WLE BUCCAL MUCOSA</p>
+    <p class="doc-line">
+      TUMOR : HISTOLOGIC TYPE:
+      <input class="line-input medium" formControlName="histologicType" />
+    </p>
+    <p class="doc-line indent">
+      HISTOLOGIC GRADE:
+      <input class="line-input medium" formControlName="histologicGrade" />
+    </p>
+    <p class="doc-line">
+      TUMOR SITE:
+      <input class="line-input long" formControlName="microscopicTumorSite" />
+    </p>
+    <p class="doc-line">
+      TUMOR EXTENSION: THE TUMOR INFILTRATES THE
+      <select class="inline-select" formControlName="tumorExtension">
+        <option *ngFor="let v of extensions" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      ADJACENT MUCOSA:
+      <select class="inline-select" formControlName="adjacentMucosa">
+        <option *ngFor="let v of adjacentMucosaOptions" [value]="v">
+          {{ v }}
+        </option>
+      </select>
+    </p>
+    <p class="doc-line">
+      WORST PATTERN OF INVASION:
+      <input
+        class="line-input medium"
+        formControlName="worstPatternOfInvasion"
+      />
+    </p>
+    <p class="doc-line">
+      TUMOR THICKNESS:
+      <input class="line-input medium" formControlName="tumorThickness" />
+    </p>
+    <p class="doc-line">
+      DEPTH OF INVASION:
+      <input class="line-input medium" formControlName="depthOfInvasion" />
+    </p>
+    <p class="doc-line">
+      LYMPHOVASCULAR INVASION:
+      <select class="inline-select" formControlName="lymphovascularInvasion">
+        <option *ngFor="let v of invasionOptions" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">
+      PERINEURAL INVASION:
+      <select class="inline-select" formControlName="perineuralInvasion">
+        <option *ngFor="let v of invasionOptions" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line indent">
+      EXTENT OF PNI:
+      <select class="inline-select" formControlName="extentOfPni">
+        <option *ngFor="let v of pniExtents" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <p class="doc-line">ADDITIONAL PATHOLOGIC FINDINGS:</p>
+    <textarea
+      class="document-wide-textarea"
+      rows="2"
+      formControlName="additionalPathologicFindings"
+    ></textarea>
+
+    <h2 class="doc-section">MARGINS:</h2>
+    <p class="doc-line">
+      <label class="inline-check"
+        ><input type="checkbox" formControlName="mucosalMarginsFree" /> ALL
+        MUCOSAL MARGINS ARE FREE OF TUMOR.</label
+      >
+    </p>
+    <p class="doc-line">
+      DISTANCE FROM NEAREST MUCOSAL MARGIN:
+      <input
+        class="line-input short"
+        formControlName="nearestMucosalDistance"
+      />
+      (<input
+        class="line-input medium"
+        formControlName="nearestMucosalMargin"
+      />
+      MARGIN)
+    </p>
+    <p class="doc-line">
+      DISTANCE FROM DEEP SOFT TISSUE MARGIN:
+      <input
+        class="line-input short"
+        formControlName="deepSoftTissueMarginDistance"
+      />
+    </p>
+
+    <p class="doc-subheading">
+      2. MND/SND/CERVICAL LEVEL
+      <input class="line-input short" formControlName="cervicalLevel" />
+      LYMPHNODES:
+    </p>
+    <p class="doc-line">
+      <input class="line-input tiny" formControlName="positiveNodes" /> OF
+      <input class="line-input tiny" formControlName="examinedNodes" />
+      LYMPHNODES EXAMINED ARE INVOLVED BY METASTATIC TUMOR DEPOSIT ( )
+    </p>
+    <p class="doc-line">
+      SIZE OF LARGEST METASTATIC LYMPHNODE:
+      <input class="line-input short" formControlName="largestMetastaticNode" />
+      cm
+    </p>
+    <p class="doc-line">
+      SIZE OF LARGEST METASTATIC TUMOR DEPOSIT:
+      <input class="line-input short" formControlName="largestTumorDeposit" />
+      cm
+    </p>
+    <p class="doc-line">
+      EXTRANODAL EXTENSION:
+      <select class="inline-select" formControlName="extranodalExtension">
+        <option *ngFor="let v of invasionOptions" [value]="v">{{ v }}</option>
+      </select>
+    </p>
+    <h2 class="doc-section">SALIVARY GLAND:</h2>
+    <textarea
+      class="document-wide-textarea"
+      rows="2"
+      formControlName="microscopicSalivaryGland"
+    ></textarea>
+  </article>
+
+  
+  <article class="paper final-page">
+    <h2 class="doc-section">OPINION:</h2>
+    <textarea
+      class="opinion-field"
+      rows="3"
+      formControlName="opinion"
+    ></textarea>
+    <h2 class="doc-section stage-heading">pSTAGE:</h2>
+    <input class="stage-input" formControlName="pStage" />
+  </article>
+</form>

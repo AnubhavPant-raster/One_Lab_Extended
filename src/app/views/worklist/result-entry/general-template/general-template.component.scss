@@ -1,0 +1,95 @@
+// .dialog-container {
+//   padding: 0;
+//   background: #fff;
+// }
+
+// .mat-headline {
+//   font-weight: 600;
+// }
+
+// .status-flag {
+//   padding: 4px 10px;
+//   border-radius: 6px;
+//   font-size: 12px;
+//   background: #2196f3;
+//   color: #fff;
+//   margin-left: 10px;
+// }
+
+// .active-flag {
+//   background: #28a745;
+// }
+
+// .full-width {
+//   width: 100%;
+// }
+
+// .mat-form-field {
+//   margin-bottom: 15px;
+// }
+
+// .tab-content {
+//   padding: 15px;
+// }
+
+// button.spinner {
+//   opacity: 0.6;
+//   pointer-events: none;
+// }
+
+
+
+
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+  max-height: 90vh; 
+  overflow: hidden;
+}
+
+
+.mat-dialog-content.dialog-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem;
+  min-height: 60vh; 
+  box-sizing: border-box;
+}
+
+.mat-dialog-title,
+.mat-dialog-actions {
+  flex: 0 0 auto;
+}
+
+.spinner-container {
+  min-height: 40px;
+}
+
+.dialog-container,
+.mat-dialog-content {
+  transition: all 0.2s ease-in-out;
+}
+
+
+textarea[matInput] {
+  resize: vertical;
+  min-height: 80px;
+}
+
+
+@media (max-width: 768px) {
+  .form-row[riFxLayout='row wrap'] {
+    flex-direction: column !important;
+  }
+
+  .form-column[riFxFlex='50'],
+  .form-column[riFxFlex='100'] {
+    flex: 1 1 100% !important;
+    max-width: 100%;
+  }
+
+  .mat-form-field {
+    width: 100% !important;
+  }
+}

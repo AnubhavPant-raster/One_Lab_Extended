@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Resample</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Resample Reason</mat-label>
+
+    <mat-select [formControl]="reasonControl">
+      <mat-option [value]="null"> Select Reason </mat-option>
+
+      <mat-option *ngFor="let reason of resampleReasons" [value]="reason">
+        {{ reason.description }}
+      </mat-option>
+    </mat-select>
+
+    <mat-error *ngIf="reasonControl.hasError('required')">
+      Please select a resample reason.
+    </mat-error>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    [disabled]="reasonControl.invalid || loading"
+    (click)="submit()"
+  >
+    Submit
+  </button>
+</mat-dialog-actions>

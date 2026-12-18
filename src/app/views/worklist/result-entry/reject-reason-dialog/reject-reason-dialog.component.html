@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>
+  Reason for Rejection
+</h2>
+
+<mat-dialog-content>
+  <mat-form-field class="full-width">
+    <mat-label>Rejection Reason</mat-label>
+
+    <textarea
+      matInput
+      rows="4"
+      placeholder="Enter reason for rejection"
+      [formControl]="reasonControl"
+    ></textarea>
+
+    <mat-error *ngIf="reasonControl.hasError('required')">
+      Please enter a reason.
+    </mat-error>
+
+    <mat-error *ngIf="reasonControl.hasError('maxlength')">
+      Reason cannot exceed 500 characters.
+    </mat-error>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button
+    mat-button
+    type="button"
+    (click)="cancel()"
+  >
+    Cancel
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    [disabled]="reasonControl.invalid"
+    (click)="submit()"
+  >
+    Submit
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,338 @@
+/*
+ * **************************************************************************
+ *    CONFIDENTIAL AND PROPRIETARY
+ *
+ *    The source code and other information contained herein is the confidential and the exclusive property of
+ *    Raster Images Pvt. Ltd. and is subject to the terms and conditions in your end user license agreement.
+ *    This source code, and any other information contained herein, shall not be copied, reproduced, published,
+ *    displayed or distributed, in whole or in part, in any medium, by any means, for any purpose except as
+ *    expressly permitted under such license agreement.
+ *
+ *    Copyright Raster Images Pvt. Ltd.
+ *
+ *    ALL RIGHTS RESERVED
+ *  **************************************************************************
+ */
+
+
+@import "../../../../assets/styles/scss/variables";
+
+.dashboard-contentt {
+  width: 100%;
+  min-width: 0;
+
+  /* OVERVIEW HEADER */
+  .overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 18px;
+    width: 100%;
+  }
+
+  .overview-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+
+    h3 {
+      margin: 0;
+      color: #193b59;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+    }
+  }
+
+  .overview-title-icon {
+    color: #20a99c;
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  /* DATE FILTER */
+  .overview-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .filter-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #344054;
+    font-size: 12px;
+
+    .date-label {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    mat-icon {
+      width: 17px;
+      height: 17px;
+      font-size: 17px;
+    }
+
+    .date-arrow {
+      color: #667085;
+    }
+  }
+
+  .dept-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin-bottom: 10px;
+    // margin-left: 100px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .dept-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dept-item {
+    padding: 6px 14px;
+    background: #f5f5f5;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease-in-out;
+    border: 1px solid #ddd;
+  }
+
+  .dept-item:hover {
+    background: #e9e9e9;
+  }
+
+  .dept-item.active {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
+  }
+
+  .overview-refresh {
+    color: #667085;
+    width: 36px;
+    height: 36px;
+
+    &:hover {
+      background: #f1f5f9;
+    }
+  }
+
+  /* KPI GRID */
+  .overview-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  /* KPI CARD */
+  .transaction-collection-card {
+    position: relative;
+    min-width: 0;
+    min-height: 135px;
+    padding: 0 !important;
+    overflow: hidden;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 7px rgba(30, 50, 70, 0.06) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    /* Decorative curved background */
+    &::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 75px;
+      right: -20px;
+      bottom: -36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(30, 50, 70, 0.12) !important;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 135px;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-value {
+      font-size: 29px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #172b45;
+    }
+
+    .card-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 39px;
+      height: 39px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.8);
+
+      .icon {
+        font-size: 22px;
+      }
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .card-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .card-trend {
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+  }
+
+  /* RECEIVED SAMPLES */
+  .kpi-card-0 {
+    background: linear-gradient(120deg, #e4f5e8, #c8ead0) !important;
+
+    .card-icon {
+      color: #269c58;
+    }
+
+    .card-label,
+    .card-trend {
+      color: #269c58;
+    }
+  }
+
+  /* PENDING SAMPLES */
+  .kpi-card-1 {
+    background: linear-gradient(120deg, #e1f4fc, #c6eaf8) !important;
+
+    .card-icon {
+      color: #159bb0;
+    }
+
+    .card-label,
+    .card-trend {
+      color: #078b91;
+    }
+  }
+
+  /* VALIDATED RESULTS */
+  .kpi-card-2 {
+    background: linear-gradient(120deg, #fff0e8, #f9d9cc) !important;
+
+    .card-icon {
+      color: #d96b35;
+    }
+
+    .card-label,
+    .card-trend {
+      color: #b84c22;
+    }
+  }
+
+  /* DISPATCHED RESULTS */
+  .kpi-card-3 {
+    background: linear-gradient(120deg, #f1eafa, #e2d5f4) !important;
+
+    .card-icon {
+      color: #8861bd;
+    }
+
+    .card-label,
+    .card-trend {
+      color: #805a9f;
+    }
+  }
+
+  .reset-button {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+  .dashboard-contentt {
+    .overview-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .dashboard-contentt {
+    .overview-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .overview-filter {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .overview-kpi-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .transaction-collection-card {
+      min-height: 120px;
+
+      .card-content {
+        min-height: 120px;
+      }
+    }
+  }
+}
+
+

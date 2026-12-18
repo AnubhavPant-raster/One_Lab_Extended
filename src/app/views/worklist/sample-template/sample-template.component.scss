@@ -1,0 +1,267 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pathology-document {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 18px;
+  color: #171717;
+  font-family: "Times New Roman", serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.document-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #f4f6f8;
+  border: 1px solid #d8dee6;
+  border-radius: 6px;
+  flex-shrink: 0;
+  font:
+    600 13px Arial,
+    sans-serif;
+}
+.document-toolbar > div {
+  display: flex;
+  gap: 8px;
+}
+.primary-btn,
+.secondary-btn {
+  border: 1px solid #b9c4d0;
+  border-radius: 4px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font:
+    600 12px Arial,
+    sans-serif;
+}
+.primary-btn {
+  color: #fff;
+  background: #245b9e;
+  border-color: #245b9e;
+}
+.secondary-btn {
+  color: #26364a;
+  background: #fff;
+}
+.paper {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1000px;
+  margin: 0 auto 15px;
+  padding: 35px 45px 55px;
+  background: #fff;
+  border: 1px solid #d8d8d8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  line-height: 1.55;
+  flex-shrink: 0;
+}
+.top-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 15px;
+}
+.top-line label,
+.doc-line,
+.numbered-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.doc-heading {
+  margin: 28px 0 14px;
+  font-weight: bold;
+}
+.doc-section {
+  margin: 30px 0 16px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.first-section {
+  margin-top: 0;
+}
+.doc-subheading {
+  margin: 20px 0 12px;
+  font-weight: bold;
+}
+.doc-line {
+  margin: 12px 0;
+}
+.numbered-line {
+  margin: 10px 0 10px 22px;
+}
+.indent {
+  margin-left: 28px;
+}
+.line-input {
+  min-width: 55px;
+  max-width: 100%;
+  padding: 1px 3px;
+  border: 0;
+  border-bottom: 1px solid #777;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #111;
+  font:
+    14px "Times New Roman",
+    serif;
+}
+.line-input:focus {
+  border-bottom: 2px solid #245b9e;
+  background: #f7fbff;
+}
+.line-input.tiny {
+  width: 58px;
+}
+.line-input.short {
+  width: 115px;
+}
+.line-input.medium {
+  width: 190px;
+}
+.line-input.long {
+  width: 300px;
+}
+.inline-select {
+  max-width: 230px;
+  padding: 1px 2px;
+  border: 0;
+  border-bottom: 1px solid #777;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font:
+    14px "Times New Roman",
+    serif;
+}
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.inline-check input {
+  width: 13px;
+  height: 13px;
+  accent-color: #245b9e;
+}
+.margin-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.margin-line label {
+  white-space: nowrap;
+}
+.inline-textarea,
+.document-wide-textarea,
+.opinion-field {
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px solid #777;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font:
+    14px "Times New Roman",
+    serif;
+  resize: vertical;
+}
+.inline-textarea {
+  width: min(100%, 500px);
+  vertical-align: bottom;
+}
+.document-wide-textarea {
+  display: block;
+  width: 100%;
+  margin: 5px 0 16px;
+}
+.opinion-field {
+  display: block;
+  width: 100%;
+  min-height: 95px;
+}
+.stage-heading {
+  margin-top: 35px;
+}
+.stage-input {
+  width: 260px;
+  padding: 5px;
+  border: 0;
+  border-bottom: 1px solid #777;
+  font:
+    15px "Times New Roman",
+    serif;
+}
+.page-number {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #555;
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .paper {
+    min-height: 0;
+    padding: 25px 18px 55px;
+  }
+  .top-line {
+    flex-direction: column;
+  }
+  .line-input.medium,
+  .line-input.long {
+    width: min(100%, 220px);
+  }
+  .margin-line {
+    justify-content: flex-start;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .pathology-document {
+    max-width: none;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 22mm 22mm 24mm;
+    border: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  .paper:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

@@ -1,0 +1,292 @@
+
+<div
+  class="result-lab-container pms-content-container"
+  riFxLayout="column"
+  riFxFlexFill
+>
+  <mat-card class="audit-card" riFxLayout="column" riFxFlex>
+
+    <!-- SEARCH AND PAGINATION -->
+    <div class="audit-header">
+      <div class="audit-search-row">
+        <mat-form-field class="audit-search-input">
+          <mat-label>Search</mat-label>
+
+          <input
+            class="custom-input"
+            name="searchText"
+            matInput
+            placeholder="Patient Name / UHID / Sample No. / Lab No."
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchTextChange($event)"
+            aria-label="Search audit logs"
+          />
+
+          <mat-icon
+            matSuffix
+            fontSet="icon"
+            fontIcon="icon-search"
+          ></mat-icon>
+        </mat-form-field>
+
+        <!-- REFRESH -->
+        <div class="form-column">
+          <button
+            class="custom-icon-button mb-20"
+            mat-raised-button
+            type="button"
+            (click)="refresh()"
+          >
+            <mat-icon
+              class="txt-dark-20L"
+              fontSet="icon"
+              fontIcon="icon-undo"
+            ></mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- PAGINATOR -->
+      <mat-paginator
+        [length]="totalElements"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[25, 50, 75, 100]"
+        (page)="onPageChange($event)"
+      ></mat-paginator>
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="errorMessage" class="status-flag critical audit-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- LOADING -->
+    <mat-progress-bar
+      *ngIf="loading"
+      mode="indeterminate"
+    ></mat-progress-bar>
+
+    <!-- TABLE -->
+    <div class="audit-table-scroll">
+      <mat-table
+        class="worklist-table secondary-table audit-table"
+        [dataSource]="logs"
+      >
+
+        <!-- SERIAL NUMBER -->
+        <ng-container matColumnDef="id">
+          <mat-header-cell *matHeaderCellDef>
+            #
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log; let i = index">
+            <span class="overflow-ellipsis">
+              {{ pageIndex * pageSize + i + 1 }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- CREATED AT -->
+        <ng-container matColumnDef="createdAt">
+          <mat-header-cell *matHeaderCellDef>
+            Created At
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{
+                log.createdAt
+                  ? (log.createdAt | date: "dd-MM-yyyy HH:mm:ss")
+                  : "—"
+              }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- USERNAME -->
+        <ng-container matColumnDef="username">
+          <mat-header-cell *matHeaderCellDef>
+            Username
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.username || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- ACTIVITY -->
+        <ng-container matColumnDef="activityType">
+          <mat-header-cell *matHeaderCellDef>
+            Activity
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.activityType || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- MODULE -->
+        <ng-container matColumnDef="moduleName">
+          <mat-header-cell *matHeaderCellDef>
+            Module
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.moduleName || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- DESCRIPTION -->
+        <ng-container matColumnDef="actionDescription">
+          <mat-header-cell *matHeaderCellDef>
+            Description
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.actionDescription || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- PATIENT NAME -->
+        <ng-container matColumnDef="patientName">
+          <mat-header-cell *matHeaderCellDef>
+            Patient Name
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.patientName || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- PATIENT UHID -->
+        <ng-container matColumnDef="patientUhid">
+          <mat-header-cell *matHeaderCellDef>
+            Patient UHID
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.patientUhid || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- BILL NUMBER -->
+        <ng-container matColumnDef="billNumber">
+          <mat-header-cell *matHeaderCellDef>
+            Bill Number
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.billNumber || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- IP ADDRESS -->
+        <ng-container matColumnDef="ipAddress">
+          <mat-header-cell *matHeaderCellDef>
+            IP Address
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.ipAddress || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- OLD VALUE -->
+        <ng-container matColumnDef="oldValue">
+          <mat-header-cell *matHeaderCellDef>
+            Old Value
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.oldValue || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- NEW VALUE -->
+        <ng-container matColumnDef="newValue">
+          <mat-header-cell *matHeaderCellDef>
+            New Value
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.newValue || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- STATUS -->
+        <ng-container matColumnDef="status">
+          <mat-header-cell *matHeaderCellDef>
+            Status
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span
+              class="audit-status"
+              [ngClass]="{
+                'audit-success': log.status === 'SUCCESS',
+                'audit-failed': log.status === 'FAILED',
+                'audit-pending': log.status === 'PENDING'
+              }"
+            >
+              {{ log.status || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- ERROR DETAILS -->
+        <ng-container matColumnDef="errorDetails">
+          <mat-header-cell *matHeaderCellDef>
+            Error Details
+          </mat-header-cell>
+
+          <mat-cell *matCellDef="let log">
+            <span class="overflow-ellipsis">
+              {{ log.errorDetails || "—" }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- STICKY HEADER -->
+        <mat-header-row
+          *matHeaderRowDef="displayedColumns; sticky: true"
+        ></mat-header-row>
+
+        <!-- DATA ROWS -->
+        <mat-row
+          *matRowDef="let row; columns: displayedColumns"
+        ></mat-row>
+
+      </mat-table>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="logs.length === 0 && !loading" class="audit-empty">
+        {{
+          appliedSearch
+            ? "No activity logs found for this search."
+            : "No activity logs found."
+        }}
+      </div>
+    </div>
+  </mat-card>
+</div>

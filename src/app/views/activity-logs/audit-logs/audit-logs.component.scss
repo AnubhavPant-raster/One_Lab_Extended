@@ -1,0 +1,462 @@
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* MAIN CONTAINER */
+.result-lab-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* CARD */
+.audit-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* HEADER */
+.audit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px 12px;
+  box-sizing: border-box;
+}
+
+.audit-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 460px;
+}
+
+.audit-search-input {
+  flex: 1 1 auto;
+  width: 240px;
+  max-width: 320px;
+  min-width: 0;
+  margin: 0;
+}
+
+.audit-search-input .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.audit-search-input .mat-mdc-text-field-wrapper {
+  background-color: transparent;
+}
+
+.audit-search-input .mdc-line-ripple::before,
+.audit-search-input .mdc-line-ripple::after {
+  border-bottom-width: 1px;
+}
+
+.audit-search-input input {
+  font-size: 13px;
+}
+
+.audit-search-row button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* PAGINATOR */
+.audit-header mat-paginator {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* ERROR AND LOADING */
+.audit-message {
+  margin: 12px 0;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* TABLE SCROLL AREA */
+
+/* TABLE SCROLL CONTAINER */
+.audit-table-scroll {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* TABLE */
+.audit-table {
+  display: block;
+  width: max-content;
+  min-width: 1900px;
+  box-sizing: border-box;
+}
+
+/* HEADER AND DATA ROWS */
+.audit-table .mat-mdc-header-row,
+.audit-table .mat-mdc-row {
+  display: flex;
+  width: 100%;
+  min-width: 1900px;
+  box-sizing: border-box;
+}
+
+/* HEADER AND DATA CELLS */
+.audit-table .mat-mdc-header-cell,
+.audit-table .mat-mdc-cell {
+  display: flex;
+  align-items: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* HEADER */
+.audit-table .mat-mdc-header-cell {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* DATA */
+.audit-table .mat-mdc-cell {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* COLUMN WIDTHS */
+.audit-table .mat-column-id {
+  flex: 0 0 55px;
+}
+
+.audit-table .mat-column-createdAt {
+  flex: 0 0 145px;
+}
+
+.audit-table .mat-column-username {
+  flex: 0 0 115px;
+}
+
+.audit-table .mat-column-activityType {
+  flex: 0 0 105px;
+}
+
+.audit-table .mat-column-moduleName {
+  flex: 0 0 105px;
+}
+
+.audit-table .mat-column-actionDescription {
+  flex: 0 0 250px;
+}
+
+.audit-table .mat-column-patientName {
+  flex: 0 0 170px;
+}
+
+.audit-table .mat-column-patientUhid {
+  flex: 0 0 145px;
+}
+
+.audit-table .mat-column-billNumber {
+  flex: 0 0 130px;
+}
+
+.audit-table .mat-column-ipAddress {
+  flex: 0 0 135px;
+}
+
+.audit-table .mat-column-oldValue {
+  flex: 0 0 180px;
+}
+
+.audit-table .mat-column-newValue {
+  flex: 0 0 180px;
+}
+
+.audit-table .mat-column-status {
+  flex: 0 0 115px;
+}
+
+.audit-table .mat-column-errorDetails {
+  flex: 0 0 220px;
+}
+
+/* TEXT */
+.audit-table .overflow-ellipsis {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* STICKY HEADER */
+.audit-table .mat-mdc-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+}
+
+/*
+ * IMPORTANT:
+ * Header and data rows must have exactly the same width.
+ * Each column uses the same fixed flex-basis for header and body.
+ */
+.audit-table .mat-mdc-header-row,
+.audit-table .mat-mdc-row {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+/* COMMON HEADER AND DATA CELL STYLES */
+.audit-table .mat-mdc-header-cell,
+.audit-table .mat-mdc-cell {
+  display: flex;
+  align-items: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* HEADER */
+.audit-table .mat-mdc-header-cell {
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+  white-space: nowrap;
+  background: #fff;
+}
+
+/* DATA CELLS */
+.audit-table .mat-mdc-cell {
+  font-size: 12px;
+  font-weight: 400;
+  color: #444;
+  white-space: nowrap;
+}
+
+/*
+ * FIXED COLUMN WIDTHS
+ * The same rule applies to both header and data cells
+ * because Angular Material assigns .mat-column-* to both.
+ */
+
+/* # */
+.audit-table .mat-column-id {
+  flex: 0 0 55px;
+  width: 55px;
+}
+
+/* Created At */
+.audit-table .mat-column-createdAt {
+  flex: 0 0 145px;
+  width: 145px;
+}
+
+/* Username */
+.audit-table .mat-column-username {
+  flex: 0 0 115px;
+  width: 115px;
+}
+
+/* Activity */
+.audit-table .mat-column-activityType {
+  flex: 0 0 105px;
+  width: 105px;
+}
+
+/* Module */
+.audit-table .mat-column-moduleName {
+  flex: 0 0 105px;
+  width: 105px;
+}
+
+/* Description */
+.audit-table .mat-column-actionDescription {
+  flex: 0 0 250px;
+  width: 250px;
+}
+
+/* Patient Name */
+.audit-table .mat-column-patientName {
+  flex: 0 0 170px;
+  width: 170px;
+}
+
+/* Patient UHID */
+.audit-table .mat-column-patientUhid {
+  flex: 0 0 145px;
+  width: 145px;
+}
+
+/* Bill Number */
+.audit-table .mat-column-billNumber {
+  flex: 0 0 130px;
+  width: 130px;
+}
+
+/* IP Address */
+.audit-table .mat-column-ipAddress {
+  flex: 0 0 135px;
+  width: 135px;
+}
+
+/* Old Value */
+.audit-table .mat-column-oldValue {
+  flex: 0 0 180px;
+  width: 180px;
+}
+
+/* New Value */
+.audit-table .mat-column-newValue {
+  flex: 0 0 180px;
+  width: 180px;
+}
+
+/* Status */
+.audit-table .mat-column-status {
+  flex: 0 0 115px;
+  width: 115px;
+}
+
+/* Error Details */
+.audit-table .mat-column-errorDetails {
+  flex: 0 0 220px;
+  width: 220px;
+}
+
+/* TEXT ELLIPSIS */
+.audit-table .overflow-ellipsis {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ROW HOVER */
+// .audit-table .mat-mdc-row:hover .mat-mdc-cell {
+//   background: #f7f9f9;
+// }
+
+/* STATUS */
+.audit-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.audit-success {
+  color: #218838;
+  background: #e5f5e9;
+}
+
+.audit-failed {
+  color: #c82333;
+  background: #fbe7e9;
+}
+
+.audit-pending {
+  color: #856404;
+  background: #fff3cd;
+}
+
+/* EMPTY STATE */
+.audit-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-color, inherit);
+}
+
+/* RESPONSIVE HEADER */
+@media (max-width: 900px) {
+  .audit-card {
+    padding: 10px 12px;
+  }
+
+  .audit-header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .audit-search-row {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .audit-search-input {
+    max-width: 360px;
+  }
+
+  .audit-header mat-paginator {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-card {
+    padding: 8px;
+  }
+
+  .audit-header {
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  .audit-search-input {
+    max-width: none;
+  }
+}

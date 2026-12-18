@@ -1,0 +1,132 @@
+<div class="dialog">
+<h2 mat-dialog-title>
+    Link Resample
+  </h2>
+
+  <mat-dialog-content>
+
+    <!-- SEARCH -->
+    <div
+      riFxLayout="row"
+      riFxLayoutGap="10px"
+      riFxLayoutAlign="start center"
+    >
+
+      <mat-form-field
+        appearance="outline"
+        riFxFlex
+      >
+        <mat-label>Lab Number</mat-label>
+
+        <input
+          matInput
+          [formControl]="labNumberControl"
+          placeholder="Enter Lab Number"
+          (keydown.enter)="search()"
+        />
+
+        <mat-error
+          *ngIf="labNumberControl.hasError('required')"
+        >
+          Please enter a lab number.
+        </mat-error>
+
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="button"
+        [disabled]="labNumberControl.invalid || loading"
+        (click)="search()"
+      >
+        Search
+      </button>
+
+    </div>
+
+    <!-- LOADING -->
+    <mat-progress-bar
+      *ngIf="loading"
+      mode="indeterminate"
+    ></mat-progress-bar>
+
+
+    <!-- RESULTS -->
+    <div
+      *ngIf="samples.length > 0"
+      class="sample-results"
+    >
+
+      <div
+        class="sample-row"
+        *ngFor="let sample of samples"
+        riFxLayout="row"
+        riFxLayoutAlign="space-between center"
+      >
+
+        <!-- LAB NUMBER -->
+        <div riFxLayout="column">
+
+          <span class="mat-body-2">
+            Lab Number
+          </span>
+
+          <span>
+            {{ sample.labNumber || "---" }}
+          </span>
+
+        </div>
+
+
+        <!-- PATIENT NAME -->
+        <div riFxLayout="column">
+
+          <span class="mat-body-2">
+            Patient Name
+          </span>
+
+          <span>
+            {{ sample.patientName || "---" }}
+          </span>
+
+        </div>
+
+
+        <!-- LINK -->
+        <mat-checkbox
+          [disabled]="loading"
+          (change)="linkSample(sample)"
+        >
+        </mat-checkbox>
+
+      </div>
+
+    </div>
+
+
+    <!-- NO DATA -->
+    <lis-no-items-found
+      *ngIf="
+        searched &&
+        !loading &&
+        samples.length === 0
+      "
+    >
+    </lis-no-items-found>
+
+  </mat-dialog-content>
+
+
+  <mat-dialog-actions align="end">
+
+    <button
+      mat-button
+      type="button"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+
+  </mat-dialog-actions>
+</div>
